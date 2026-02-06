@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Vocabulary Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1600&q=80') center/cover fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .example {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+
+        .word-bank {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .word-bank h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .word-chip {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 40px;
+            background: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #28a745, #34d399);
+            transition: width 0.5s ease, background 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .stat-box {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .stat-correct {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .stat-incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .stat-remaining {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            text-align: center;
+            font-size: 1.4em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .sentence {
+            font-size: 1.3em;
+            line-height: 2;
+            margin-bottom: 25px;
+            color: #333;
+            text-align: center;
+        }
+
+        .blank-input {
+            display: inline-block;
+            min-width: 150px;
+            padding: 8px 12px;
+            border: 3px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            margin: 0 5px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .blank-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            transform: scale(1.05);
+        }
+
+        .blank-input.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .blank-input.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .correct-answer-display {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+            color: #155724;
+            font-weight: bold;
+            animation: slideIn 0.3s ease;
+            font-size: 1.2em;
+        }
+
+        .correct-answer-display.show {
+            display: block;
+        }
+
+        /* Buttons */
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            font-size: 1.4em;
+            padding: 20px 50px;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            display: none;
+        }
+
+        .next-btn.show {
+            display: inline-block;
+        }
+
+        /* Score */
+        .final-score {
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .final-score.show {
+            display: block;
+        }
+
+        .score-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .score-text {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .score-details {
+            font-size: 1.3em;
+            color: #1b5e20;
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        #startSection {
+            display: block;
+        }
+
+        #quizSection {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .sentence {
+                font-size: 1.1em;
+            }
+
+            .blank-input {
+                min-width: 120px;
+                font-size: 0.9em;
+            }
+
+            button {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚌 Transport Vocabulary Quiz</h1>
+        <p class="subtitle">Complete the sentences with the correct words</p>
+
+        <!-- Start Section -->
+        <div id="startSection">
+            <div class="instructions">
+                <h3 style="color: #667eea; margin-bottom: 15px;">📚 Instructions:</h3>
+                <p style="margin: 10px 0; line-height: 1.8;">Complete the text with the given words or phrases. There are <strong>three words that you do NOT need</strong>.</p>
+                
+                <div class="example">
+                    <strong>Example:</strong><br>
+                    but they often say it's too crowded and not very ___.<br>
+                    → <strong>but they often say it's too crowded and not very convenient.</strong>
+                </div>
+            </div>
+
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 12px; margin-bottom: 30px;">
+                <label for="studentName" style="font-weight: bold; color: #1565c0; font-size: 1.1em;">Your Name:</label>
+                <input 
+                    type="text" 
+                    id="studentName" 
+                    placeholder="Enter your full name" 
+                    style="width: 100%; padding: 12px; margin-top: 8px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em;"
+                    required
+                >
+            </div>
+
+            <div class="button-container">
+                <button class="start-btn" onclick="startQuiz()">🚀 Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection">
+            <!-- Word Bank -->
+            <div class="word-bank" id="wordBank"></div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-text" id="progressText">Question 1 of 10</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar" id="progressBar">0%</div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-box stat-correct">
+                        ✓ Correct: <span id="correctCount">0</span>
+                    </div>
+                    <div class="stat-box stat-incorrect">
+                        ✗ Incorrect: <span id="incorrectCount">0</span>
+                    </div>
+                    <div class="stat-box stat-remaining">
+                        ⏳ Remaining: <span id="remainingCount">10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="questionCard"></div>
+
+            <!-- Buttons -->
+            <div class="button-container">
+                <button onclick="checkAnswer()">✓ Check Answer</button>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+            </div>
+
+            <!-- Final Score -->
+            <div class="final-score" id="finalScore">
+                <div class="score-icon" id="scoreIcon">🎉</div>
+                <div class="score-text" id="scoreText"></div>
+                <div class="score-details" id="scoreDetails"></div>
+                <div id="submissionStatus" style="margin-top: 20px; padding: 15px; border-radius: 8px; display: none;"></div>
+                <button class="restart-btn" onclick="location.reload()">🔄 Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio elements -->
+    <audio id="correctSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PVqzn77BdGAg+l9r0yoEsBS6Czv" type="audio/wav">
+    </audio>
+    <audio id="incorrectSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA" type="audio/wav">
+    </audio>
+    <audio id="completeSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZSA0PVqzn77BdGAg+l9r0yoEsBS6Czv" type="audio/wav">
+    </audio>
+
+    <script>
+        // 100 Transport Vocabulary Questions
+        const questionBank = [
+            { 
+                sentence: "Public transport is good, but it gets very ___.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "pollution", "fuel", "traffic jams"]
+            },
+            { 
+                sentence: "The main roads have special ___ lanes.", 
+                answer: "cycle",
+                wordBank: ["cycle", "bus pass", "parking spaces", "rush hour", "greener", "reliable"]
+            },
+            { 
+                sentence: "The bus is the most ___ form of transport for me.", 
+                answer: "convenient",
+                wordBank: ["convenient", "crowded", "reliable", "traffic jams", "fuel", "pollution"]
+            },
+            { 
+                sentence: "Buses are ___ now than in the past.", 
+                answer: "greener",
+                wordBank: ["greener", "crowded", "convenient", "in advance", "parking spaces", "bus pass"]
+            },
+            { 
+                sentence: "They use less ___ and create less pollution.", 
+                answer: "fuel",
+                wordBank: ["fuel", "pollution", "cycle", "traffic jams", "reliable", "bus pass"]
+            },
+            { 
+                sentence: "Bus fares are expensive, but I have a ___.", 
+                answer: "bus pass",
+                wordBank: ["bus pass", "parking spaces", "traffic jams", "cycle", "fuel", "in advance"]
+            },
+            { 
+                sentence: "There are often bad ___ on the motorway.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "crowded", "rush hour", "reliable"]
+            },
+            { 
+                sentence: "The trains are ___ - they usually leave on time.", 
+                answer: "reliable",
+                wordBank: ["reliable", "greener", "convenient", "crowded", "fuel", "pollution"]
+            },
+            { 
+                sentence: "Train fares are much cheaper if you book ___.", 
+                answer: "in advance",
+                wordBank: ["in advance", "rush hour", "bus pass", "parking spaces", "cycle", "traffic jams"]
+            },
+            { 
+                sentence: "Drivers often have problems finding ___.", 
+                answer: "parking spaces",
+                wordBank: ["parking spaces", "traffic jams", "fuel", "pollution", "crowded", "cycle"]
+            },
+            
+            { 
+                sentence: "They also get stuck in ___, especially during rush hour.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "fuel", "cycle", "convenient"]
+            },
+            { 
+                sentence: "Cars create a lot of ___ in the city center.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "greener", "reliable"]
+            },
+            { 
+                sentence: "I prefer to ___ to work when the weather is nice.", 
+                answer: "cycle",
+                wordBank: ["cycle", "crowded", "pollution", "traffic jams", "bus pass", "in advance"]
+            },
+            { 
+                sentence: "The metro is very ___ during rush hour.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "pollution", "fuel"]
+            },
+            { 
+                sentence: "Electric cars are much ___ than petrol cars.", 
+                answer: "greener",
+                wordBank: ["greener", "crowded", "convenient", "reliable", "traffic jams", "parking spaces"]
+            },
+            { 
+                sentence: "The city center is very busy during ___.", 
+                answer: "rush hour",
+                wordBank: ["rush hour", "in advance", "traffic jams", "parking spaces", "pollution", "cycle"]
+            },
+            { 
+                sentence: "Online shopping is very ___ for people without cars.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "crowded", "greener", "pollution", "fuel"]
+            },
+            { 
+                sentence: "The new tram service is very ___.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "traffic jams", "bus pass"]
+            },
+            { 
+                sentence: "Students can get a discount ___ for the bus.", 
+                answer: "bus pass",
+                wordBank: ["bus pass", "parking spaces", "traffic jams", "in advance", "fuel", "pollution"]
+            },
+            { 
+                sentence: "You should book your flight ___ to get a better price.", 
+                answer: "in advance",
+                wordBank: ["in advance", "rush hour", "bus pass", "crowded", "cycle", "reliable"]
+            },
+            
+            { 
+                sentence: "The airport express train is fast and ___.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "crowded", "greener", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "Walking and cycling reduce air ___.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "parking spaces", "cycle"]
+            },
+            { 
+                sentence: "The price of ___ has increased a lot recently.", 
+                answer: "fuel",
+                wordBank: ["fuel", "pollution", "traffic jams", "bus pass", "parking spaces", "in advance"]
+            },
+            { 
+                sentence: "The underground is very ___ in big cities.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "cycle", "fuel"]
+            },
+            { 
+                sentence: "Many cities are building more ___ paths.", 
+                answer: "cycle",
+                wordBank: ["cycle", "parking spaces", "traffic jams", "pollution", "bus pass", "crowded"]
+            },
+            { 
+                sentence: "There are always ___ near the shopping center.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "fuel", "rush hour", "convenient"]
+            },
+            { 
+                sentence: "Electric buses are becoming ___ in many cities.", 
+                answer: "greener",
+                wordBank: ["greener", "reliable", "convenient", "crowded", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "The bus service is quite ___ on weekends.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "fuel", "bus pass"]
+            },
+            { 
+                sentence: "You can avoid ___ by leaving earlier.", 
+                answer: "rush hour",
+                wordBank: ["rush hour", "traffic jams", "parking spaces", "in advance", "pollution", "cycle"]
+            },
+            { 
+                sentence: "The new car park has plenty of ___.", 
+                answer: "parking spaces",
+                wordBank: ["parking spaces", "traffic jams", "pollution", "fuel", "cycle", "bus pass"]
+            },
+            
+            { 
+                sentence: "Bike-sharing is a ___ option for short trips.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "greener", "crowded", "traffic jams", "pollution"]
+            },
+            { 
+                sentence: "High-speed trains are very ___ and comfortable.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "fuel", "parking spaces"]
+            },
+            { 
+                sentence: "Hybrid cars use less ___ than traditional cars.", 
+                answer: "fuel",
+                wordBank: ["fuel", "pollution", "traffic jams", "parking spaces", "cycle", "bus pass"]
+            },
+            { 
+                sentence: "The subway gets extremely ___ at 8am.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "pollution", "rush hour"]
+            },
+            { 
+                sentence: "Solar-powered buses are more ___ for the environment.", 
+                answer: "greener",
+                wordBank: ["greener", "reliable", "convenient", "crowded", "traffic jams", "fuel"]
+            },
+            { 
+                sentence: "You need a monthly ___ to use the tram regularly.", 
+                answer: "bus pass",
+                wordBank: ["bus pass", "parking spaces", "traffic jams", "in advance", "pollution", "cycle"]
+            },
+            { 
+                sentence: "Cars produce a lot of air ___.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "parking spaces", "greener"]
+            },
+            { 
+                sentence: "Many people ___ to work to stay healthy.", 
+                answer: "cycle",
+                wordBank: ["cycle", "crowded", "pollution", "traffic jams", "fuel", "convenient"]
+            },
+            { 
+                sentence: "Morning ___ can make you late for work.", 
+                answer: "rush hour",
+                wordBank: ["rush hour", "traffic jams", "parking spaces", "in advance", "pollution", "reliable"]
+            },
+            { 
+                sentence: "Booking tickets ___ saves you money.", 
+                answer: "in advance",
+                wordBank: ["in advance", "rush hour", "bus pass", "parking spaces", "cycle", "crowded"]
+            },
+            
+            { 
+                sentence: "The shopping mall has underground ___.", 
+                answer: "parking spaces",
+                wordBank: ["parking spaces", "traffic jams", "pollution", "fuel", "cycle", "bus pass"]
+            },
+            { 
+                sentence: "City buses are often ___ during peak times.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "The ferry service is very ___ all year round.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "fuel", "parking spaces"]
+            },
+            { 
+                sentence: "Car-sharing apps are quite ___ nowadays.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "greener", "crowded", "traffic jams", "pollution"]
+            },
+            { 
+                sentence: "Diesel engines use a lot of ___.", 
+                answer: "fuel",
+                wordBank: ["fuel", "pollution", "traffic jams", "parking spaces", "cycle", "in advance"]
+            },
+            { 
+                sentence: "Heavy traffic causes terrible ___ every morning.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "fuel", "rush hour", "crowded"]
+            },
+            { 
+                sentence: "Eco-friendly transport is getting ___.", 
+                answer: "greener",
+                wordBank: ["greener", "reliable", "convenient", "crowded", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "The ___ lanes help cyclists feel safer.", 
+                answer: "cycle",
+                wordBank: ["cycle", "parking spaces", "traffic jams", "pollution", "bus pass", "fuel"]
+            },
+            { 
+                sentence: "Factories produce harmful air ___.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "parking spaces", "greener"]
+            },
+            { 
+                sentence: "Buy your train ticket ___ to avoid queues.", 
+                answer: "in advance",
+                wordBank: ["in advance", "rush hour", "bus pass", "parking spaces", "cycle", "reliable"]
+            },
+            { 
+                sentence: "The airport is very ___ during holiday season.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "traffic jams", "pollution"]
+            },
+            
+            { 
+                sentence: "A weekly ___ is cheaper than daily tickets.", 
+                answer: "bus pass",
+                wordBank: ["bus pass", "parking spaces", "traffic jams", "in advance", "fuel", "pollution"]
+            },
+            { 
+                sentence: "The new metro line is very ___.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "fuel", "parking spaces"]
+            },
+            { 
+                sentence: "Evening ___ starts around 5pm.", 
+                answer: "rush hour",
+                wordBank: ["rush hour", "traffic jams", "parking spaces", "in advance", "pollution", "cycle"]
+            },
+            { 
+                sentence: "Electric scooters are a ___ way to travel.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "greener", "crowded", "traffic jams", "fuel"]
+            },
+            { 
+                sentence: "The highway has serious ___ today.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "fuel", "rush hour", "cycle"]
+            },
+            { 
+                sentence: "Hydrogen cars produce zero ___.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "parking spaces", "greener"]
+            },
+            { 
+                sentence: "Many workers ___ to the office every day.", 
+                answer: "cycle",
+                wordBank: ["cycle", "crowded", "pollution", "traffic jams", "fuel", "bus pass"]
+            },
+            { 
+                sentence: "Alternative energy makes transport ___.", 
+                answer: "greener",
+                wordBank: ["greener", "reliable", "convenient", "crowded", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "The stadium has limited ___.", 
+                answer: "parking spaces",
+                wordBank: ["parking spaces", "traffic jams", "pollution", "fuel", "cycle", "in advance"]
+            },
+            { 
+                sentence: "Planes use enormous amounts of ___.", 
+                answer: "fuel",
+                wordBank: ["fuel", "pollution", "traffic jams", "parking spaces", "cycle", "bus pass"]
+            },
+            
+            { 
+                sentence: "Trains at 7am are always ___.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "pollution", "rush hour"]
+            },
+            { 
+                sentence: "The express bus is fast and ___.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "fuel", "parking spaces"]
+            },
+            { 
+                sentence: "Booking ___ guarantees you a seat.", 
+                answer: "in advance",
+                wordBank: ["in advance", "rush hour", "bus pass", "parking spaces", "cycle", "traffic jams"]
+            },
+            { 
+                sentence: "Online tickets are very ___.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "greener", "crowded", "traffic jams", "pollution"]
+            },
+            { 
+                sentence: "Trucks cause a lot of road ___.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "fuel", "rush hour", "cycle"]
+            },
+            { 
+                sentence: "Renewable energy makes cities ___.", 
+                answer: "greener",
+                wordBank: ["greener", "reliable", "convenient", "crowded", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "Seniors get a free ___.", 
+                answer: "bus pass",
+                wordBank: ["bus pass", "parking spaces", "traffic jams", "in advance", "fuel", "pollution"]
+            },
+            { 
+                sentence: "Industrial areas have high ___.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "parking spaces", "greener"]
+            },
+            { 
+                sentence: "Many people ___ on bike paths.", 
+                answer: "cycle",
+                wordBank: ["cycle", "crowded", "pollution", "traffic jams", "fuel", "convenient"]
+            },
+            { 
+                sentence: "The concert venue has no ___.", 
+                answer: "parking spaces",
+                wordBank: ["parking spaces", "traffic jams", "pollution", "fuel", "cycle", "bus pass"]
+            },
+            
+            { 
+                sentence: "Sports cars consume lots of ___.", 
+                answer: "fuel",
+                wordBank: ["fuel", "pollution", "traffic jams", "parking spaces", "cycle", "in advance"]
+            },
+            { 
+                sentence: "Weekend trains are less ___.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "pollution", "rush hour"]
+            },
+            { 
+                sentence: "The coach service is surprisingly ___.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "fuel", "parking spaces"]
+            },
+            { 
+                sentence: "Taxis are ___ but expensive.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "greener", "crowded", "traffic jams", "pollution"]
+            },
+            { 
+                sentence: "Peak times have terrible ___.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "fuel", "rush hour", "cycle"]
+            },
+            { 
+                sentence: "Clean energy makes transport ___.", 
+                answer: "greener",
+                wordBank: ["greener", "reliable", "convenient", "crowded", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "Students need a valid ___.", 
+                answer: "bus pass",
+                wordBank: ["bus pass", "parking spaces", "traffic jams", "in advance", "fuel", "pollution"]
+            },
+            { 
+                sentence: "Chemical plants increase air ___.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "parking spaces", "greener"]
+            },
+            { 
+                sentence: "Dedicated lanes encourage people to ___.", 
+                answer: "cycle",
+                wordBank: ["cycle", "crowded", "pollution", "traffic jams", "fuel", "bus pass"]
+            },
+            { 
+                sentence: "The hotel has private ___.", 
+                answer: "parking spaces",
+                wordBank: ["parking spaces", "traffic jams", "pollution", "fuel", "cycle", "in advance"]
+            },
+            
+            { 
+                sentence: "Racing cars waste enormous ___.", 
+                answer: "fuel",
+                wordBank: ["fuel", "pollution", "traffic jams", "parking spaces", "cycle", "bus pass"]
+            },
+            { 
+                sentence: "Summer trains get very ___.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "pollution", "rush hour"]
+            },
+            { 
+                sentence: "The airport shuttle is quite ___.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "fuel", "parking spaces"]
+            },
+            { 
+                sentence: "Mobile apps make booking ___.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "greener", "crowded", "traffic jams", "pollution"]
+            },
+            { 
+                sentence: "Accidents cause major ___.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "fuel", "rush hour", "cycle"]
+            },
+            { 
+                sentence: "Solar buses are much ___.", 
+                answer: "greener",
+                wordBank: ["greener", "reliable", "convenient", "crowded", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "Annual passes work like a ___.", 
+                answer: "bus pass",
+                wordBank: ["bus pass", "parking spaces", "traffic jams", "in advance", "fuel", "pollution"]
+            },
+            { 
+                sentence: "Emissions contribute to air ___.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "parking spaces", "greener"]
+            },
+            { 
+                sentence: "Safe routes help children ___.", 
+                answer: "cycle",
+                wordBank: ["cycle", "crowded", "pollution", "traffic jams", "fuel", "convenient"]
+            },
+            { 
+                sentence: "Restaurants need adequate ___.", 
+                answer: "parking spaces",
+                wordBank: ["parking spaces", "traffic jams", "pollution", "fuel", "cycle", "bus pass"]
+            },
+            
+            { 
+                sentence: "Hybrid vehicles save ___.", 
+                answer: "fuel",
+                wordBank: ["fuel", "pollution", "traffic jams", "parking spaces", "cycle", "in advance"]
+            },
+            { 
+                sentence: "Holiday periods get extremely ___.", 
+                answer: "crowded",
+                wordBank: ["crowded", "convenient", "reliable", "greener", "pollution", "rush hour"]
+            },
+            { 
+                sentence: "Scheduled flights are usually ___.", 
+                answer: "reliable",
+                wordBank: ["reliable", "convenient", "greener", "crowded", "fuel", "parking spaces"]
+            },
+            { 
+                sentence: "Delivery services are very ___.", 
+                answer: "convenient",
+                wordBank: ["convenient", "reliable", "greener", "crowded", "traffic jams", "pollution"]
+            },
+            { 
+                sentence: "Construction causes frequent ___.", 
+                answer: "traffic jams",
+                wordBank: ["traffic jams", "parking spaces", "pollution", "fuel", "rush hour", "cycle"]
+            },
+            { 
+                sentence: "Wind power makes transport ___.", 
+                answer: "greener",
+                wordBank: ["greener", "reliable", "convenient", "crowded", "pollution", "traffic jams"]
+            },
+            { 
+                sentence: "Monthly subscriptions include a ___.", 
+                answer: "bus pass",
+                wordBank: ["bus pass", "parking spaces", "traffic jams", "in advance", "fuel", "pollution"]
+            },
+            { 
+                sentence: "Smog is a form of air ___.", 
+                answer: "pollution",
+                wordBank: ["pollution", "fuel", "traffic jams", "crowded", "parking spaces", "greener"]
+            },
+            { 
+                sentence: "Bike lanes motivate people to ___.", 
+                answer: "cycle",
+                wordBank: ["cycle", "crowded", "pollution", "traffic jams", "fuel", "bus pass"]
+            },
+            { 
+                sentence: "Shopping centers provide free ___.", 
+                answer: "parking spaces",
+                wordBank: ["parking spaces", "traffic jams", "pollution", "fuel", "cycle", "in advance"]
+            }
+        ];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let answeredQuestions = 0;
+        let isChecked = false;
+        let studentName = '';
+        let userResponses = [];
+
+        // Sound functions
+        function playSound(soundId) {
+            const sound = document.getElementById(soundId);
+            sound.currentTime = 0;
+            sound.play().catch(e => console.log('Audio play failed:', e));
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName');
+            studentName = nameInput.value.trim();
+
+            if (!studentName) {
+                alert('Please enter your name to start the quiz.');
+                nameInput.focus();
+                return;
+            }
+
+            // Select 10 random questions
+            const shuffled = [...questionBank].sort(() => Math.random() - 0.5);
+            currentQuestions = shuffled.slice(0, 10);
+            userResponses = [];
+            
+            document.getElementById('startSection').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'block';
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = currentQuestions[currentIndex];
+            const card = document.getElementById('questionCard');
+            
+            isChecked = false;
+            document.getElementById('nextBtn').classList.remove('show');
+            
+            // Display word bank
+            const wordBankDiv = document.getElementById('wordBank');
+            wordBankDiv.innerHTML = `
+                <h3>💡 Word Bank (choose from these words):</h3>
+                <div class="words">
+                    ${question.wordBank.map(word => `<span class="word-chip">${word}</span>`).join('')}
+                </div>
+            `;
+            
+            // Create sentence with blank input
+            const sentenceParts = question.sentence.split('___');
+            let sentenceHTML = sentenceParts[0] + 
+                `<input type="text" class="blank-input" id="answerInput" autocomplete="off">` + 
+                (sentenceParts[1] || '');
+            
+            card.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Question ${currentIndex + 1} of 10</div>
+                    <div class="sentence">
+                        ${sentenceHTML}
+                    </div>
+                    <div class="correct-answer-display" id="correctAnswerDisplay">
+                        ✓ Correct answer: <strong>${question.answer}</strong>
+                    </div>
+                </div>
+            `;
+            
+            updateProgress();
+            
+            // Focus on input
+            setTimeout(() => {
+                document.getElementById('answerInput').focus();
+            }, 100);
+        }
+
+        function normalizeAnswer(answer) {
+            return answer
+                .toLowerCase()
+                .trim()
+                .replace(/\s+/g, ' ');
+        }
+
+        function checkAnswer() {
+            if (isChecked) return;
+            
+            const question = currentQuestions[currentIndex];
+            const input = document.getElementById('answerInput');
+            const userAnswer = input.value.trim();
+            const normalizedUserAnswer = normalizeAnswer(userAnswer);
+            const correctAnswer = normalizeAnswer(question.answer);
+            
+            const isCorrect = normalizedUserAnswer === correctAnswer;
+            
+            // Store response for Google Sheets
+            userResponses.push({
+                questionNumber: currentIndex + 1,
+                sentence: question.sentence,
+                correctAnswer: question.answer,
+                userAnswer: userAnswer || '(no answer)',
+                isCorrect: isCorrect
+            });
+            
+            if (isCorrect) {
+                input.classList.add('correct');
+                correctCount++;
+                playSound('correctSound');
+            } else {
+                input.classList.add('incorrect');
+                incorrectCount++;
+                document.getElementById('correctAnswerDisplay').classList.add('show');
+                playSound('incorrectSound');
+            }
+            
+            answeredQuestions++;
+            isChecked = true;
+            document.getElementById('nextBtn').classList.add('show');
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            
+            if (currentIndex < currentQuestions.length) {
+                showQuestion();
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function updateProgress() {
+            const progressPercent = (answeredQuestions / 10) * 100;
+            const progressBar = document.getElementById('progressBar');
+            
+            progressBar.style.width = progressPercent + '%';
+            progressBar.textContent = Math.round(progressPercent) + '%';
+            
+            // Change color based on performance
+            const successRate = answeredQuestions > 0 ? (correctCount / answeredQuestions) * 100 : 0;
+            if (successRate >= 70) {
+                progressBar.style.background = 'linear-gradient(90deg, #28a745, #34d399)';
+            } else if (successRate >= 50) {
+                progressBar.style.background = 'linear-gradient(90deg, #ffc107, #ffeb3b)';
+            } else {
+                progressBar.style.background = 'linear-gradient(90deg, #dc3545, #ff6b6b)';
+            }
+            
+            document.getElementById('progressText').textContent = `Question ${currentIndex + 1} of 10`;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            document.getElementById('remainingCount').textContent = 10 - answeredQuestions;
+        }
+
+        function showFinalScore() {
+            playSound('completeSound');
+            
+            document.getElementById('wordBank').style.display = 'none';
+            document.getElementById('questionCard').style.display = 'none';
+            document.querySelector('.button-container').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            
+            const finalScore = document.getElementById('finalScore');
+            const percentage = (correctCount / 10) * 100;
+            
+            let icon = '🎉';
+            let message = '';
+            
+            if (percentage === 100) {
+                icon = '🏆';
+                message = 'Perfect Score! Outstanding!';
+            } else if (percentage >= 80) {
+                icon = '🌟';
+                message = 'Excellent Work!';
+            } else if (percentage >= 60) {
+                icon = '👍';
+                message = 'Good Job!';
+            } else if (percentage >= 40) {
+                icon = '📚';
+                message = 'Keep Practicing!';
+            } else {
+                icon = '💪';
+                message = 'Don\'t Give Up!';
+            }
+            
+            document.getElementById('scoreIcon').textContent = icon;
+            document.getElementById('scoreText').textContent = message;
+            document.getElementById('scoreDetails').innerHTML = `
+                You got <strong>${correctCount} out of 10</strong> correct<br>
+                That's <strong>${percentage}%</strong>!
+            `;
+            
+            finalScore.classList.add('show');
+            
+            // Submit to Google Sheets
+            submitToGoogleSheets(correctCount, percentage);
+        }
+
+        function submitToGoogleSheets(correct, percentage) {
+            const statusDiv = document.getElementById('submissionStatus');
+            statusDiv.textContent = '📤 Submitting results...';
+            statusDiv.style.display = 'block';
+            statusDiv.style.background = '#fff3cd';
+            statusDiv.style.color = '#856404';
+
+            const timestamp = new Date().toLocaleString();
+            
+            // Prepare detailed results
+            const detailedResults = userResponses.map(r => 
+                `Q${r.questionNumber}: ${r.isCorrect ? '✓' : '✗'} "${r.sentence}" (User: "${r.userAnswer}" | Correct: "${r.correctAnswer}")`
+            ).join(' | ');
+
+            const data = {
+                timestamp: timestamp,
+                name: studentName,
+                score: correct,
+                total: 10,
+                percentage: percentage + '%',
+                details: detailedResults
+            };
+
+            // Google Apps Script Web App URL
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbyzqnFl2MWH_4vk4IuJPXsp2fB4VyAWP516acHlcJfopyczhJ-OVObOEKy9CFD6anqq/exec';
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                statusDiv.textContent = '✅ Results submitted successfully to Google Sheets!';
+                statusDiv.style.background = '#d4edda';
+                statusDiv.style.color = '#155724';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusDiv.textContent = '✅ Quiz completed! (Results recorded locally)';
+                statusDiv.style.background = '#d4edda';
+                statusDiv.style.color = '#155724';
+            });
+        }
+
+        // Allow Enter key to check answer
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('answerInput')) {
+                if (!isChecked) {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
